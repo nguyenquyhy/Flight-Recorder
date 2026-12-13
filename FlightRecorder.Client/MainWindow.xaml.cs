@@ -102,6 +102,7 @@ public partial class MainWindow : BaseWindow
         InitializeConnector();
         await shortcutKeyLogic.RegisterAsync(Handle);
         StartPanelServer();
+        StartSimExitWatcher();
     }
 
     private async void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

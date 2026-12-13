@@ -30,6 +30,8 @@ A panel in the simulator's toolbar, usable in VR: tape-recorder controls (record
 
 "Start with MSFS" in the application window adds it to the simulator's `exe.xml` (a copy of the previous file is kept next to it), so it starts minimized with the simulator.
 
+Flight Recorder closes itself when the simulator is closed. A recording not yet saved is saved first, in the default save folder.
+
 ### Install
 
 1. Build the application: `dotnet publish FlightRecorder.Client -c Release -o artifacts\FlightRecorder` (needs the MSFS SDK; set `MSFS_SDK` if it is not in the default folder).
