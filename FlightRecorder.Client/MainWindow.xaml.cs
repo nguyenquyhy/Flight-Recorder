@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
+using System.Xml;
 
 namespace FlightRecorder.Client;
 
@@ -29,8 +30,11 @@ public partial class MainWindow : BaseWindow
     private readonly ShortcutKeyLogic shortcutKeyLogic;
     private readonly WindowFactory windowFactory;
     private readonly IRecorderLogic recorderLogic;
+    private readonly ISettingsLogic settingsLogic;
 
     private readonly string currentVersion;
+
+    private readonly SimAutoStartLogic simAutoStartLogic;
 
     private IntPtr Handle;
 
@@ -43,7 +47,8 @@ public partial class MainWindow : BaseWindow
         VersionLogic versionLogic,
         ShortcutKeyLogic shortcutKeyLogic,
         Orchestrator orchestrator,
-        WindowFactory windowFactory)
+        WindowFactory windowFactory,
+        ISettingsLogic settingsLogic)
         : base(orchestrator.ThreadLogic, orchestrator.StateMachine, orchestrator.ViewModel, orchestrator.ReplayLogic)
     {
         InitializeComponent();
@@ -56,6 +61,7 @@ public partial class MainWindow : BaseWindow
         this.kmlExportLogic = kmlExportLogic;
         this.shortcutKeyLogic = shortcutKeyLogic;
         this.windowFactory = windowFactory;
+        this.settingsLogic = settingsLogic;
         this.recorderLogic = orchestrator.RecorderLogic;
 
         stateMachine.StateChanged += StateMachine_StateChanged;
@@ -67,6 +73,10 @@ public partial class MainWindow : BaseWindow
 
         currentVersion = versionLogic.GetVersion();
         Title += " " + currentVersion;
+
+        simAutoStartLogic = new SimAutoStartLogic(SimAutoStartLogic.FindSimFolders(), Environment.ProcessPath!);
+        ButtonStartWithSim.IsEnabled = simAutoStartLogic.IsAvailable;
+        ButtonStartWithSim.IsChecked = simAutoStartLogic.IsEnabled();
     }
 
     private void StateMachine_StateChanged(object? sender, StateChangedEventArgs e)
@@ -91,6 +101,7 @@ public partial class MainWindow : BaseWindow
         HandleSource.AddHook(HandleHook);
         InitializeConnector();
         await shortcutKeyLogic.RegisterAsync(Handle);
+        StartPanelServer();
     }
 
     private async void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -105,6 +116,7 @@ public partial class MainWindow : BaseWindow
                 if (stateMachine.CurrentState == StateMachine.State.End)
                 {
                     shortcutKeyLogic.Unregister(Handle);
+                    panelServer?.Dispose();
                     Application.Current?.Shutdown();
                 }
             }
@@ -235,6 +247,20 @@ public partial class MainWindow : BaseWindow
             drawingLogic.ClearCache();
             Draw();
         }
+    }
+
+    private void ButtonStartWithSim_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            simAutoStartLogic.SetEnabled(ButtonStartWithSim.IsChecked == true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException)
+        {
+            logger.LogError(ex, "Cannot update exe.xml!");
+            MessageBox.Show($"Flight Recorder cannot update the exe.xml file of the simulator.\n{ex.Message}", "Flight Recorder", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        ButtonStartWithSim.IsChecked = simAutoStartLogic.IsEnabled();
     }
 
     private void ToggleButtonTopmost_Checked(object sender, RoutedEventArgs e)

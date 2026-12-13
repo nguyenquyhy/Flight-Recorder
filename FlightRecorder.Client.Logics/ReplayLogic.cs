@@ -174,6 +174,7 @@ public class ReplayLogic : IReplayLogic, IDisposable
                 // Resume based on seeked frame
                 if (startMilliseconds == null) throw new InvalidOperationException("Cannot resume without start time!");
                 replayMilliseconds = stopwatch.ElapsedMilliseconds - (long)((Records[frame].milliseconds - startMilliseconds) / rate);
+                forceReset = true;
             }
 
             // Initialize resumed position

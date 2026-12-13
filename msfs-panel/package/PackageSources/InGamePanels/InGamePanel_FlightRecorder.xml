@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SimBase.Document Type="InGamePanels" version="1.0">
+    <Filename>InGamePanel_FlightRecorder.spb</Filename>
+    <InGamePanels.InGamePanelDefinition
+        id="PANEL_FLIGHTRECORDER"
+        Name="Flight Recorder"
+        url="html_ui/InGamePanels/FlightRecorder/FlightRecorder.html"
+        resizeDirections="Both"
+        minWidth="22"
+        minHeight="30"
+        defaultWidth="30"
+        defaultHeight="48"
+        defaultTop="20"
+        defaultRight="2"
+        icon="ICON_TOOLBAR_FLIGHTRECORDER"
+        buttonVisible="true"
+    >
+    </InGamePanels.InGamePanelDefinition>
+</SimBase.Document>
