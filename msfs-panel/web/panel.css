@@ -1,0 +1,89 @@
+/* Large, high-contrast targets so the panel can be used with a VR controller. */
+.fr-root, .fr-root * { box-sizing: border-box; }
+
+.fr-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0.5em;
+    overflow-y: auto;
+    background: #101820;
+    color: #e8eef4;
+    font-family: 'Roboto-Regular', 'Roboto', 'Segoe UI', Arial, sans-serif;
+    font-size: 1.2em;
+}
+
+.fr-status { font-size: 1.3em; font-weight: 700; }
+.fr-recording { color: #ff5c5c; }
+.fr-info { min-height: 1.4em; color: #9fb3c8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fr-message { padding: 0.3em 0.5em; background: #5c2b2b; border-radius: 0.3em; }
+.fr-hidden { display: none !important; }
+
+.fr-body { display: flex; flex-direction: column; flex-shrink: 0; }
+.fr-row { display: flex; flex-direction: row; flex-shrink: 0; margin-top: 0.5em; }
+
+.fr-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 2.8em;
+    margin: 0 0.2em;
+    border: 1px solid #3a5068;
+    border-radius: 0.4em;
+    background: #1b2a38;
+    color: #e8eef4;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 700;
+}
+.fr-btn:active { background: #2c4258; }
+.fr-btn:disabled { opacity: 0.35; }
+.fr-record { border-color: #ff5c5c; }
+.fr-deck .fr-btn { min-height: 3.2em; padding: 0; }
+.fr-btn svg { width: 1.8em; height: 1.8em; vertical-align: middle; pointer-events: none; }
+.fr-on { background: #2b6cb0; }
+
+.fr-rate { flex: 0 0 3.5em; align-self: center; text-align: center; font-weight: 700; }
+
+.fr-bar {
+    position: relative;
+    flex-shrink: 0;
+    height: 2.6em;
+    margin: 0.8em 0.8em 0.2em 0.8em;
+    background: #0a1118;
+    border: 1px solid #3a5068;
+    border-radius: 0.3em;
+    cursor: pointer;
+}
+.fr-fill { height: 100%; width: 0; background: #2b6cb0; pointer-events: none; }
+.fr-knob {
+    position: absolute;
+    top: -0.3em;
+    bottom: -0.3em;
+    left: 0;
+    width: 1em;
+    margin-left: -0.5em;
+    background: #e8eef4;
+    border-radius: 0.3em;
+    pointer-events: none;
+}
+.fr-off { opacity: 0.35; cursor: default; }
+.fr-position { text-align: center; }
+.fr-root { -webkit-user-select: none; user-select: none; }
+
+.fr-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.8em;
+    background: #101820;
+}
+.fr-overlay > .fr-btn { flex: 0 0 auto; margin-top: 0.5em; }
+.fr-question { margin-bottom: 0.5em; font-size: 1.2em; white-space: pre-line; }
+.fr-files { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.fr-files .fr-btn { display: block; width: 100%; margin: 0 0 0.4em 0; }

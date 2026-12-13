@@ -1,0 +1,9 @@
+<Project>
+  <!-- Where the MSFS SDK lives. Set the MSFS_SDK environment variable to override. -->
+  <PropertyGroup>
+    <MsfsSdk>$(MSFS_SDK)</MsfsSdk>
+    <MsfsSdk Condition="'$(MsfsSdk)' == '' And Exists('C:\MSFS 2024 SDK\SimConnect SDK')">C:\MSFS 2024 SDK\</MsfsSdk>
+    <MsfsSdk Condition="'$(MsfsSdk)' == ''">C:\MSFS SDK\</MsfsSdk>
+    <MsfsSdk Condition="!HasTrailingSlash('$(MsfsSdk)')">$(MsfsSdk)\</MsfsSdk>
+  </PropertyGroup>
+</Project>

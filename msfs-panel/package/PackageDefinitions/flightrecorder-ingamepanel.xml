@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetPackage Version="0.1.0">
+  <ItemSettings>
+    <ContentType>MISC</ContentType>
+    <Title>Flight Recorder panel</Title>
+    <Manufacturer>Flight Recorder</Manufacturer>
+    <Creator>Flight Recorder</Creator>
+  </ItemSettings>
+  <Flags>
+    <VisibleInStore>false</VisibleInStore>
+    <CanBeReferenced>false</CanBeReferenced>
+  </Flags>
+  <PackageOrderHint>UI_PATCH</PackageOrderHint>
+  <AssetGroups>
+    <AssetGroup Name="html_ui">
+      <Type>Copy</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>html_ui\</AssetDir>
+      <OutputDir>html_ui\</OutputDir>
+    </AssetGroup>
+    <AssetGroup Name="InGamePanels">
+      <Type>SPB</Type>
+      <Flags>
+        <FSXCompatibility>false</FSXCompatibility>
+      </Flags>
+      <AssetDir>PackageSources\InGamePanels\</AssetDir>
+      <OutputDir>InGamePanels\</OutputDir>
+    </AssetGroup>
+  </AssetGroups>
+</AssetPackage>

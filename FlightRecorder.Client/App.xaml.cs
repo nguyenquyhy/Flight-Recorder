@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using Serilog.Sink.AppCenter;
 using System;
+using System.IO;
 using System.Linq;
 using System.Windows;
 
@@ -24,7 +25,8 @@ public partial class App : Application
         Current.Dispatcher.Invoke(() =>
         {
             var mainWindow = Current.MainWindow as MainWindow;
-            if (mainWindow != null && args != null)
+            // The simulator starting an already open Flight Recorder must not bring it over the game.
+            if (mainWindow != null && args != null && !args.Contains(SimAutoStartLogic.Arguments))
             {
                 mainWindow.RestoreWindow();
             }
@@ -37,6 +39,9 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Settings, logs and crash data use relative paths, and the simulator starts us from its own folder.
+        Directory.SetCurrentDirectory(AppContext.BaseDirectory);
+
         if (!e.Args.Contains("--multiple-instances") && enforcer.ShouldApplicationExit())
         {
             try
@@ -58,6 +63,10 @@ public partial class App : Application
         ServiceProvider = serviceCollection.BuildServiceProvider();
 
         MainWindow = ServiceProvider.GetRequiredService<WindowFactory>().CreateScopedWindow<MainWindow>(ServiceProvider);
+        if (e.Args.Contains(SimAutoStartLogic.Arguments))
+        {
+            MainWindow.WindowState = WindowState.Minimized;
+        }
         MainWindow.Show();
     }
 
@@ -110,7 +119,8 @@ public partial class App : Application
         services.AddSingleton<IConnector, Connector>();
         services.AddSingleton<CsvExportLogic>();
         services.AddSingleton<KmlExportLogic>();
-        services.AddSingleton<IDialogLogic, DialogLogic>();
+        services.AddSingleton<DialogLogic>();
+        services.AddSingleton<IDialogLogic>(provider => new RemoteDialogLogic(provider.GetRequiredService<DialogLogic>()));
         services.AddSingleton<WindowFactory>();
         services.AddSingleton<ISettingsLogic, FileSettingsLogic>();
 
